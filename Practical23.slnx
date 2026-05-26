@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Practical23.API/Practical23.API.csproj" />
+  <Project Path="Practical23.BAL/Practical23.BAL.csproj" />
+  <Project Path="Practical23.DAL/Practical23.DAL.csproj" />
+  <Project Path="Practical23.Domain/Practical23.Domain.csproj" />
+</Solution>
