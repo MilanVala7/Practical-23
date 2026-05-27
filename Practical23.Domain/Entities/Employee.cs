@@ -12,7 +12,7 @@ public class Employee
 
     public string EmailId { get; set; } = string.Empty;
 
-    public DateTime JoiningDate { get; set; }
+    public DateTime JoiningDate { get; set; } = DateTime.Now;
 
     public bool Status { get; set; } = true;
 }
