@@ -4,15 +4,15 @@ public class OutdoorFactory : IOutdoorFactory
 {
     public IOvertimeCalculator CreateSalesDepartment()
     {
-        IFactoryMethod factory = new SalesFactory();
+        IFactoryMethod f = new SalesFactory();
 
-        return factory.CreateCalculator();
+        return f.CreateCalculator();
     }
 
     public IOvertimeCalculator CreateOnSiteDepartment()
     {
-        IFactoryMethod factory = new OnSiteFactory();
+        IFactoryMethod f = new OnSiteFactory();
 
-        return factory.CreateCalculator();
+        return f.CreateCalculator();
     }
 }

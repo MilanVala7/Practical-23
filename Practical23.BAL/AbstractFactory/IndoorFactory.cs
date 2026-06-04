@@ -4,15 +4,14 @@ public class IndoorFactory : IIndoorFactory
 {
     public IOvertimeCalculator CreateITDepartment()
     {
-        IFactoryMethod factory = new ITFactory();
-
-        return factory.CreateCalculator();
+        IFactoryMethod f = new ITFactory();
+        return f.CreateCalculator();
     }
 
     public IOvertimeCalculator CreateHRDepartment()
     {
-        IFactoryMethod factory = new HRFactory();
+        IFactoryMethod f = new HRFactory();
 
-        return factory.CreateCalculator();
+        return f.CreateCalculator();
     }
 }

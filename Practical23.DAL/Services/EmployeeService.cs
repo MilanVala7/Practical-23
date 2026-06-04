@@ -10,13 +10,12 @@ public class EmployeeService : IEmployeeService
         _empRepo = empRepo;
         _mapper = mapper;
     }
-    public async Task<List<EmployeeResDto>> GetEmployeesAsync(int? id)
+    public async Task<List<EmpResDto>> GetEmployeesAsync(int? id)
     {
         if (!id.HasValue)
         {
             var emps = await _empRepo.GetAllAsync();
-
-            return emps.Where(x => x.Status).Select(x => _mapper.Map<EmployeeResDto>(x)).ToList();
+            return emps.Where(x => x.Status).Select(x => _mapper.Map<EmpResDto>(x)).ToList();
         }
         var emp = await _empRepo.GetByIdAsync(id.Value);
 
@@ -24,20 +23,18 @@ public class EmployeeService : IEmployeeService
         {
             return [];
         }
-
-        return [_mapper.Map<EmployeeResDto>(emp)];
+        return [_mapper.Map<EmpResDto>(emp)];
     }
 
-    public async Task<EmployeeResDto> CreateEmployee(CreateEmployeeDto e)
+    public async Task<EmpResDto> CreateEmployee(CreateEmployeeDto e)
     {
         var emp = _mapper.Map<Employee>(e);
-
         await _empRepo.CreateAsync(emp);
 
-        return _mapper.Map<EmployeeResDto>(emp);
+        return _mapper.Map<EmpResDto>(emp);
     }
 
-    public async Task<EmployeeResDto> UpdateEmployee(UpdateEmployeeDto e)
+    public async Task<EmpResDto> UpdateEmployee(UpdateEmployeeDto e)
     {
         var emp = await _empRepo.GetByIdAsync(e.Id);
 
@@ -47,10 +44,8 @@ public class EmployeeService : IEmployeeService
         }
 
         _mapper.Map(e, emp);
-
         await _empRepo.UpdateAsync(emp);
-
-        return _mapper.Map<EmployeeResDto>(emp);
+        return _mapper.Map<EmpResDto>(emp);
     }
 
     public async Task<bool> DeleteEmployee(int id)

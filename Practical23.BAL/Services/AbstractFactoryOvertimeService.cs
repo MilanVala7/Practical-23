@@ -9,31 +9,23 @@ public class AbstractFactoryOvertimeService
         switch (department)
         {
             case Department.IT:
-
                 IIndoorFactory if1 = new IndoorFactory();
                 calculator = if1.CreateITDepartment();
-
                 break;
 
             case Department.HR:
-
                 IIndoorFactory if2 = new IndoorFactory();
                 calculator = if2.CreateHRDepartment();
-
                 break;
 
             case Department.Sales:
-
                 IOutdoorFactory of1 = new OutdoorFactory();
                 calculator = of1.CreateSalesDepartment();
-
                 break;
 
             case Department.OnSite:
-
                 IOutdoorFactory of2 = new OutdoorFactory();
                 calculator = of2.CreateOnSiteDepartment();
-
                 break;
 
             default:

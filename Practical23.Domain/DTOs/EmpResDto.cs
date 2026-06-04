@@ -1,6 +1,6 @@
 ﻿namespace Practical23.Domain.DTOs;
 
-public class EmployeeResDto
+public class EmpResDto
 {
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;

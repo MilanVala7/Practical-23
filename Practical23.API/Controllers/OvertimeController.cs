@@ -46,13 +46,9 @@ public class OvertimeController : ControllerBase
     public async Task<IActionResult> AbstractFactoryOvertime(OvertimeReqDto e)
     {
         var emp = await _empRepo.GetByIdAsync(e.EmployeeId);
-
         if (emp == null || !emp.Status)
         {
-            return NotFound(new
-            {
-                Message = "Employee not found."
-            });
+            return NotFound(new{ Message = "Employee not found." });
         }
 
         var otPay = _abstractFactoryService.Calculate(emp.DepartmentId, e.Hours);

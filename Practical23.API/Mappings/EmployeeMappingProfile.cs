@@ -8,7 +8,7 @@ public class EmployeeMappingProfile : Profile
 
         CreateMap<UpdateEmployeeDto, Employee>();
 
-        CreateMap<Employee, EmployeeResDto>()
+        CreateMap<Employee, EmpResDto>()
                 .ForMember(dest => dest.DepartmentName,
                            opt => opt.MapFrom(src => src.DepartmentId.ToString()));
     }

@@ -6,40 +6,33 @@ public class EmployeeController : ControllerBase
 {
     private readonly IEmployeeService _empService;
 
-    public EmployeeController(IEmployeeService service)
+    public EmployeeController(IEmployeeService s)
     {
-        _empService = service;
+        _empService = s;
     }
 
     [HttpPost]
-    public async Task<IActionResult> Create(
-        CreateEmployeeDto dto)
+    public async Task<IActionResult> Create(CreateEmployeeDto e)
     {
-        return Ok(
-            await _empService.CreateEmployee(dto));
+        return Ok(await _empService.CreateEmployee(e));
     }
 
     [HttpGet]
     public async Task<IActionResult> Get(int? id)
     {
-        return Ok(
-            await _empService.GetEmployeesAsync(id));
+        return Ok(await _empService.GetEmployeesAsync(id));
     }
 
     [HttpPut]
-    public async Task<IActionResult> Update(
-        UpdateEmployeeDto dto)
+    public async Task<IActionResult> Update(UpdateEmployeeDto e)
     {
-        return Ok(
-            await _empService.UpdateEmployee(dto));
+        return Ok(await _empService.UpdateEmployee(e));
     }
 
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {
-        var result =
-            await _empService.DeleteEmployee(id);
-
-        return Ok(result);
+        var res =await _empService.DeleteEmployee(id);
+        return Ok(res);
     }
 }

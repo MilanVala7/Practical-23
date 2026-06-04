@@ -7,11 +7,8 @@ public class FactoryOvertimeService
         IFactoryMethod factory = department switch
         {
             Department.IT => new ITFactory(),
-
             Department.HR => new HRFactory(),
-
             Department.Sales => new SalesFactory(),
-
             Department.OnSite => new OnSiteFactory(),
 
             _ => throw new Exception("Invalid Department")
